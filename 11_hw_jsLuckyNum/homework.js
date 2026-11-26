@@ -22,7 +22,7 @@ function luckyNumber(num) {
         let rem = num % 10;
         i % 2 == 1 ? sumOdd+= rem : sumEven+= rem;
         i++;
-        num=num/10|0;  //Math.trunc(n/10)
+        num=(num-rem)/10;  //Math.trunc(num/10)  or  num=num/10|0;
     }
     // console.log(sumEven);
     // console.log(sumOdd);
