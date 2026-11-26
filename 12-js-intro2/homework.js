@@ -5,6 +5,7 @@ printArray(arr); //0,1,1,2,2,2,4,5,9,9
 
 
 function bubbleSort(arr){
+    //TODO bubble sort of array arr
     for(i=0; i<arr.length; i++){
         for(let j=0; j<arr.length-i; j++){
             if(arr[j]>arr[j+1]){
