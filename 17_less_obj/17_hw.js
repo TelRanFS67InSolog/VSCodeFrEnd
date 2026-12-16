@@ -24,7 +24,7 @@ class AccountBank {
     }
 
     withdrawMoney(sum) {
-        if (!typeof sum === "number" || !Number.isFinite(sum) || sum < 0) {
+        if (typeof sum !== "number" || !Number.isFinite(sum) || sum < 0) {
             console.log("Error!! Try again!");
             return false;
         }
@@ -43,7 +43,7 @@ class AccountBank {
     }
 
     depositMoney(sum) {
-        if (!typeof sum === "number" || !Number.isFinite(sum) || sum < 0) {
+        if (typeof sum !== "number" || !Number.isFinite(sum) || sum < 0) {
             console.log("Error!! Try again!");
             return false;
         }
@@ -52,10 +52,9 @@ class AccountBank {
         this.history.push([`Account top-up with: ${sum}ils.`]);
         return true;
     }
-    // printInfoClient(cl) {//this function is not called
-    //     console.log(Object.keys(cl));
-    //     return true;
-    // }
+     printInfoClient() {//this function is not called
+         console.log(Object.keys(this));
+    }
     credit() {
         console.log('You have a chance to get 100000 on credit right now!');
         return true;
@@ -79,6 +78,7 @@ console.log(Object.hasOwn(client1, 'genderr'));
 console.log(client1.credit());
 console.log(Object.keys(client1));
 console.log(typeof client1.history);
+client1.printInfoClient();
 
 
 
