@@ -1,0 +1,105 @@
+class Employee {
+    #id;
+    #name;
+    #title;
+    #salary;
+
+
+    constructor(id, name, title, salary) {
+        this.#id = id;
+        this.#name = name;
+        this.#title = title;
+        this.#salary = 0;
+        this.setSalary(salary)
+    }
+
+
+    get id() {
+        return this.#id;
+    }
+
+
+    get name() {
+        return this.#name;
+    }
+
+
+    get title() {
+        return this.#title;
+    }
+    get salary() {
+        return this.#salary;
+    }
+
+
+    setTitle(title) {
+        this.#title = title;
+    }
+    setSalary(salary) {
+        if(!Number.isFinite(salary)||salary<0) return false;
+        this.#salary = salary;
+        return true;
+    }
+    getInfo(){
+        return `${this.#id} ${this.#name} 
+        ${this.#title} ${this.#salary}`;
+    }
+}
+
+
+class Company{
+    #employees = []
+    addEmployee(employee) {
+        if( !(employee instanceof Employee) ) {
+            return false;
+        }
+        if(this.#employees.some(e => e.id === employee.id))
+            return false
+        this.#employees.push(employee);
+        return true;
+    }
+
+
+    removeEmployee(id) {
+        const index = this.#employees
+            .findIndex(e => e.id === id);
+        if( index === -1 ) {
+            return false;
+        }
+        this.#employees.splice(index, 1);
+        return true;
+    }
+
+
+    findEmployee(id) {
+        return this.#employees.find(e => e.id === id) ?? null;
+    }
+
+
+    getTotalSalary(){
+        return this.#employees
+            .reduce((sum, e) => sum + e.salary, 0);
+    }
+    getAllEmployees(){
+        return [...this.#employees]
+    }
+}
+
+
+const company = new Company();
+const emp1 = new Employee(1, "E1"
+    , "title 1", 25_000);
+const emp2 = new Employee(2, "E2"
+    , "title 2", 35_000);
+// 10_000_000
+
+
+console.log(company.addEmployee(emp1));
+console.log(company.addEmployee(emp2));
+console.log(company.addEmployee(emp1));
+console.log(company.findEmployee(1).getInfo());
+console.log(company.findEmployee(2).getInfo());
+console.log(company.getTotalSalary());
+company.getAllEmployees().forEach(employee => {console.log(employee.getInfo())});
+console.log(company.removeEmployee(1));
+company.getAllEmployees().forEach(employee => {console.log(employee.getInfo())});

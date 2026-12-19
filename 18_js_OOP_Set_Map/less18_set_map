@@ -1,0 +1,73 @@
+const numbers = new Set([1, 1, 1, 2, 3, 4, 4, 4, 2])
+console.log(numbers);
+numbers.add(5)
+numbers.add(15)
+numbers.add(25)
+numbers.add(35)
+numbers.add(45)
+numbers.add(55)
+numbers.add(115)
+numbers.add(115)
+numbers.add(125)
+numbers.add(135)
+numbers.add(145)
+numbers.add(155)
+numbers.add(1115)
+numbers.add(11115)
+numbers.add(1125)
+numbers.add(1135)
+numbers.add(1145)
+numbers.add(1155)
+console.log(numbers);
+console.log(numbers.has(5));
+console.log(numbers.has(6));
+console.log(numbers.size);
+for (const value of numbers) {
+    console.log(value);
+}
+console.log(numbers.delete(11115))
+// numbers.clear()
+// console.log(numbers);
+numbers.add('5')
+console.log(numbers);//===
+
+
+// map
+/*
+id -> employee
+name of product => price
+city => [citizens]
+category => products
+ */
+let person = {
+    name: "name1",
+    age: 25,
+
+
+}
+let obj ={}
+obj[1] = "one"
+console.log(obj)
+let map1 = new Map();
+map1.set("name", "name1");
+map1.set(1, "one");
+map1.set(true, "boolean");
+console.log(map1);
+map1.set(1, "one+one");
+console.log(map1);
+map1.set(2, "one+one");
+console.log(map1);
+console.log(map1.get("name"));
+console.log(map1.get("name__"));
+console.log(map1.has("name"));
+console.log(map1.has("name__"));
+console.log(map1.delete("name"));
+console.log(map1.delete("name"));
+
+
+for (let [key,value] of map1) {
+    console.log(key,"==",value);
+}
+map1.keys()
+map1.values()
+map1.entries()

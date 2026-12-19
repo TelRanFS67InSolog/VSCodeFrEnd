@@ -1,0 +1,22 @@
+class Person {
+    constructor(name) {
+        this.name = name;
+    }
+
+
+    greeting() {
+        console.log(`Hello ${this.name}!`);
+    }
+}
+
+
+// function Person(name){
+//     this.name = name;
+// }
+// Person.prototype.greeting = function (){
+//     console.log(`Hello ${this.name}!`);
+// };
+const person = new Person("Name1");
+person.greeting()
+console.log(Object.hasOwn(person, "greeting"));
+console.log("greeting" in person);
