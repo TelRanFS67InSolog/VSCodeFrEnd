@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./19_hw.js" defer></script>
+</head>
+
+<body>
+    <h3>Registration on workshop</h3>
+    <form id="registration">
+        <div class="field">
+            <label for="idInput">ID:</label>
+            <input id="idInput" type="number" required placeholder="number ID">
+        </div>
+        <div class="field">
+            <label for="nameInput">Name:</label>
+            <input id="nameInput" type="text" required placeholder="Anna">
+        </div>
+        <div class="field">
+            <label for="workShInput">Workshop:</label>
+            <input id="workShInput" type="text" required placeholder="Your choise of workshop">
+        </div>
+        <button id="buttonB" type="submit">Send</button>
+    </form>
+    <div class="lists">
+        <div>
+            <h4>List of partitcipants:</h4>
+            <ul id="participantsList"></ul>
+        </div>
+        <div>
+            <h4>List of workshops:</h4>
+            <ul id="workshopsList"></ul>
+        </div>
+    </div>
+</body>
+
+</html>
