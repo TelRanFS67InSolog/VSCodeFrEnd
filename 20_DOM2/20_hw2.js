@@ -3,7 +3,7 @@ const add = document.querySelector('#add');
 const sub = document.querySelector('#sub');
 const reset = document.getElementById('reset');
 
-changeCount = Number(count.textContent);
+let changeCount = Number(count.textContent);
 
 add.addEventListener('click',()=>{
     count.textContent=++changeCount
